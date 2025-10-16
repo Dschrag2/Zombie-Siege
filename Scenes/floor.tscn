@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2kl6k1smc5jb"]
+
+[ext_resource type="PackedScene" uid="uid://duepu300vgmq" path="res://BlenderMeshes/Wood.blend" id="1_vawor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ldu13"]
+size = Vector3(6, 2, 6)
+
+[node name="Floor" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_ldu13")
+
+[node name="Wood" parent="StaticBody3D" instance=ExtResource("1_vawor")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0)

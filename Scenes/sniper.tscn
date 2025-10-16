@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3 uid="uid://b4o55mf5al7jm"]
+
+[ext_resource type="Script" path="res://Scripts/sniper.gd" id="1_jidmv"]
+[ext_resource type="PackedScene" uid="uid://dajf0nrqq5d2p" path="res://Scenes/Bullet.tscn" id="2_i1e21"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nc1g"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5g03"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c4t4"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgjqu"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jdhcb"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyr5y"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4x864"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Sniper" type="Node3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, -3.00699)
+script = ExtResource("1_jidmv")
+bullet = ExtResource("2_i1e21")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+radius = 0.2
+height = 4.0
+material = SubResource("StandardMaterial3D_0nc1g")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -1.1603, -0.238867, 0)
+radius = 0.35
+height = 3.0
+material = SubResource("StandardMaterial3D_y5g03")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.855001, 0.294675, 0)
+size = Vector3(0.1, 0.3, 0.1)
+material = SubResource("StandardMaterial3D_1c4t4")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.50663, 0.294675, 0)
+size = Vector3(0.1, 0.3, 0.1)
+material = SubResource("StandardMaterial3D_1c4t4")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -1.19211, 0.477635, 0)
+radius = 0.1
+height = 0.8
+material = SubResource("StandardMaterial3D_xgjqu")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -1.78454, 0.477635, 0)
+radius = 0.15
+height = 0.4
+material = SubResource("StandardMaterial3D_xgjqu")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.601026, 0.477635, 0)
+radius = 0.15
+height = 0.4
+material = SubResource("StandardMaterial3D_xgjqu")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.512403, -0.858745, 0, 0.858745, -0.512403, 0, 0, 0, 1, -3.03941, -0.480336, 0)
+radius = 0.3
+height = 1.2
+material = SubResource("StandardMaterial3D_jdhcb")
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -2.20826, -0.589034, 0)
+inner_radius = 0.2
+outer_radius = 0.3
+material = SubResource("StandardMaterial3D_cyr5y")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 0.943425, -0.331585, 0, 0.331585, 0.943425, 0.0792325, -0.806924, -0.305322)
+radius = 0.1
+height = 1.0
+material = SubResource("StandardMaterial3D_4x864")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 0.943223, 0.332161, 0, -0.332161, 0.943223, 0.079, -0.807, 0.305)
+radius = 0.1
+height = 1.0
+material = SubResource("StandardMaterial3D_4x864")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.62023, 0, -2.02185e-07)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

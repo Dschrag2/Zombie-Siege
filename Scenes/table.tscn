@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://db35mn8cbcc6c"]
+
+[ext_resource type="PackedScene" uid="uid://daig105o45mva" path="res://BlenderMeshes/table.blend" id="1_1r4xw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwpag"]
+size = Vector3(16, 3.8, 8)
+
+[node name="Table" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.22152, 0)
+shape = SubResource("BoxShape3D_rwpag")
+
+[node name="table" parent="StaticBody3D" instance=ExtResource("1_1r4xw")]

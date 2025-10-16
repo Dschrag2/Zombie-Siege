@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://b70e5p645lsnt"]
+
+[ext_resource type="Script" path="res://Scripts/pistol.gd" id="1_tmfcd"]
+[ext_resource type="PackedScene" uid="uid://dajf0nrqq5d2p" path="res://Scenes/Bullet.tscn" id="2_m86jx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t85ec"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc32x"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Pistol" type="Node3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, -0.996925)
+script = ExtResource("1_tmfcd")
+bullet = ExtResource("2_m86jx")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.200441, 0, 0)
+size = Vector3(2, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_t85ec")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.582889, -0.812552, 0, 0.812552, 0.582889, 0, 0, 0, 1, -0.497821, -0.477383, 0)
+size = Vector3(1, 0.5, 0.4)
+material = SubResource("StandardMaterial3D_t85ec")
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.0196857, -0.363801, 0)
+inner_radius = 0.15
+outer_radius = 0.25
+material = SubResource("StandardMaterial3D_qc32x")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.610127, 0, -7.93194e-08)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

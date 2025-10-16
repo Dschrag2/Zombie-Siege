@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://wcr8jfbvp42b"]
+
+[ext_resource type="PackedScene" uid="uid://doud1dpixjwah" path="res://BlenderMeshes/WoodStairs.blend" id="1_cef8q"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eoyuj"]
+points = PackedVector3Array(5, 0, 2, 5, 0, -2, -5, 0, -2, -5, 0, 2, -5, 8, 2, -5, 8, -2)
+
+[node name="Stairs" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="WoodStairs" parent="StaticBody3D" instance=ExtResource("1_cef8q")]
+transform = Transform3D(-8.74228e-08, 0, 5, 0, 4, 0, -2, 0, -2.18557e-07, 0, 4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_eoyuj")

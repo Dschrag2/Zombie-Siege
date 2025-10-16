@@ -1,0 +1,98 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjc1te2s28wm0"]
+
+[ext_resource type="Script" path="res://Scripts/overlay.gd" id="1_7y2ko"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rch8c"]
+font_size = 100
+font_color = Color(0.784314, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nmhsi"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_55ivl"]
+font_size = 32
+
+[node name="Overlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7y2ko")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Crosshair" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -11.5
+offset_right = 18.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "+"
+horizontal_alignment = 1
+
+[node name="RoundContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="Round" type="Label" parent="RoundContainer"]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_rch8c")
+
+[node name="CurrencyContainer" type="GridContainer" parent="."]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Currency" type="Label" parent="CurrencyContainer"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_nmhsi")
+
+[node name="AlertContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.303
+anchor_right = 0.5
+anchor_bottom = 0.303
+offset_left = -20.0
+offset_top = -20.344
+offset_right = 20.0
+offset_bottom = 19.656
+grow_horizontal = 2
+
+[node name="Alert" type="Label" parent="AlertContainer"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_55ivl")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 869.0
+offset_top = 9.0
+offset_right = 1144.0
+offset_bottom = 36.0
+max_value = 5.0
+step = 1.0

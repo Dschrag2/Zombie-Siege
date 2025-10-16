@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://wkkemd8n8e0a"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_jqdw0"]
+[ext_resource type="Script" path="res://Scripts/gun_controller.gd" id="2_v1su3"]
+[ext_resource type="PackedScene" uid="uid://cc62sdftckd8g" path="res://BlenderMeshes/Player.blend" id="4_3gf14"]
+[ext_resource type="AudioStream" uid="uid://c7yyinue0gdag" path="res://Sounds/PlayerHit.wav" id="4_4dpxx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cctm0"]
+radius = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qosni"]
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_jqdw0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_cctm0")
+
+[node name="GunController" type="Node" parent="."]
+script = ExtResource("2_v1su3")
+
+[node name="Hand" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0680451, 1.13992, -1.80048)
+
+[node name="Back" type="Marker3D" parent="."]
+transform = Transform3D(-2.18557e-08, 0.321394, -0.383022, 0, 0.383022, 0.321394, 0.5, 1.40486e-08, -1.67424e-08, -0.669322, 1.46971, 1.34546)
+
+[node name="Camera_mount" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36047, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Camera_mount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6078, 1.7884, 5.95877)
+
+[node name="Area3D" type="Area3D" parent="Camera_mount"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera_mount/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65429, 1.86429, 5.94703)
+shape = SubResource("BoxShape3D_qosni")
+
+[node name="Player" parent="." instance=ExtResource("4_3gf14")]
+transform = Transform3D(-2, 0, -1.74846e-07, 0, 2, 0, 1.74846e-07, 0, -2, -0.0649825, 0.646071, -0.0797564)
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="PlayerHit" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_4dpxx")
+
+[connection signal="body_entered" from="Camera_mount/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Camera_mount/Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cy8f61ucjg5jf"]
+
+[ext_resource type="PackedScene" uid="uid://cj8i80cx1ra11" path="res://BlenderMeshes/Pedestal.blend" id="1_gv3qb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10bd1"]
+size = Vector3(4, 5, 4)
+
+[node name="Pedestal" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_10bd1")
+
+[node name="Pedestal" parent="StaticBody3D" instance=ExtResource("1_gv3qb")]

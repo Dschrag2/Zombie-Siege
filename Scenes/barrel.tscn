@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://iawenwmqorbk"]
+
+[ext_resource type="PackedScene" uid="uid://cqpg03heis3jh" path="res://BlenderMeshes/Barrel.blend" id="1_iqm58"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qet0p"]
+height = 2.6
+radius = 1.0
+
+[node name="Barrel" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0310043, 0)
+shape = SubResource("CylinderShape3D_qet0p")
+
+[node name="Barrel" parent="StaticBody3D" instance=ExtResource("1_iqm58")]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmgku4p61q2xw"]
+
+[ext_resource type="PackedScene" uid="uid://diviuf7gdgh5q" path="res://BlenderMeshes/Gate.blend" id="1_jfsof"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obid6"]
+size = Vector3(2, 10, 14)
+
+[node name="Gate" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_obid6")
+
+[node name="Gate" parent="StaticBody3D" instance=ExtResource("1_jfsof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

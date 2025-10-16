@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8rlkmyw2qpd8"]
+
+[ext_resource type="PackedScene" uid="uid://duepu300vgmq" path="res://BlenderMeshes/Wood.blend" id="1_12upo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1uqjw"]
+size = Vector3(6, 10, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phx51"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Door" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_1uqjw")
+
+[node name="Wood" parent="StaticBody3D" instance=ExtResource("1_12upo")]
+transform = Transform3D(3, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Knob" type="CSGBox3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.76479, 0, 1.00985)
+material = SubResource("StandardMaterial3D_phx51")

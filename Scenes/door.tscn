@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://c8ex5rtsb3572"]
+
+[ext_resource type="PackedScene" uid="uid://c537vnqxqk1ar" path="res://BlenderMeshes/Bricks.blend" id="1_lgnj6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ncm35"]
+size = Vector3(2, 6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ygia"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbjkh"]
+size = Vector3(2, 6, 2)
+
+[node name="Door" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Bricks" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Bricks2" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, 0)
+
+[node name="Bricks3" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4, 0)
+
+[node name="Bricks4" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Bricks5" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, 0)
+
+[node name="Bricks6" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+
+[node name="Bricks7" parent="StaticBody3D" instance=ExtResource("1_lgnj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, 0)
+shape = SubResource("BoxShape3D_ncm35")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("BoxShape3D_8ygia")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+shape = SubResource("BoxShape3D_pbjkh")

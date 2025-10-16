@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://1lkpsnwnc2vh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqtm1"]
+size = Vector3(10, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy4u7"]
+transparency = 1
+albedo_color = Color(0.196078, 0.196078, 0.196078, 0)
+
+[node name="Fog" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_bqtm1")
+
+[node name="Fog" type="CSGBox3D" parent="."]
+size = Vector3(10, 3, 1)
+material = SubResource("StandardMaterial3D_vy4u7")

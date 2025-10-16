@@ -1,0 +1,74 @@
+[gd_scene load_steps=6 format=3 uid="uid://bv247ffj8084m"]
+
+[ext_resource type="Script" path="res://Scripts/end_screen.gd" id="1_5c206"]
+[ext_resource type="AudioStream" uid="uid://dk61jsr57dpu5" path="res://Sounds/GameOver.wav" id="2_vthmk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oos3a"]
+font_size = 50
+font_color = Color(0.784314, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5tmw5"]
+font_size = 30
+font_color = Color(0.784314, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_28wcr"]
+font_size = 30
+font_color = Color(0.784314, 0, 0, 1)
+
+[node name="EndScreen" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5c206")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.392157)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -20.0
+offset_right = 48.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/v_separation = 10
+
+[node name="Label" type="Label" parent="GridContainer"]
+layout_mode = 2
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_oos3a")
+
+[node name="Label2" type="Label" parent="GridContainer"]
+layout_mode = 2
+text = "Rounds Survived: "
+label_settings = SubResource("LabelSettings_5tmw5")
+
+[node name="Label3" type="Label" parent="GridContainer"]
+layout_mode = 2
+text = "Zombies Killed: "
+label_settings = SubResource("LabelSettings_28wcr")
+
+[node name="QuitButton" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="EndGame" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_vthmk")
+
+[connection signal="pressed" from="GridContainer/QuitButton" to="." method="_on_quit_button_pressed"]

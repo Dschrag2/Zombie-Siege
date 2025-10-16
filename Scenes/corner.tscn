@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://c752f5j4fmuj2"]
+
+[ext_resource type="PackedScene" uid="uid://dvra25klmjchl" path="res://BlenderMeshes/BrickCorner.blend" id="1_4lyvm"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c5llr"]
+points = PackedVector3Array(1, -1, 1, -1, -1, -1, -1, -1, 1, 1, 3, 1, -1, 3, -1, -1, 3, 1)
+
+[node name="Corner" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="BrickCorner" parent="StaticBody3D" instance=ExtResource("1_4lyvm")]
+
+[node name="BrickCorner2" parent="StaticBody3D" instance=ExtResource("1_4lyvm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_c5llr")

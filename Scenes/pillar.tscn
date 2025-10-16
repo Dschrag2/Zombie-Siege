@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2444ijabiv3c"]
+
+[ext_resource type="PackedScene" uid="uid://c537vnqxqk1ar" path="res://BlenderMeshes/Bricks.blend" id="1_72oxy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2xfji"]
+size = Vector3(2, 4, 2)
+
+[node name="Pillar" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Bricks" parent="StaticBody3D" instance=ExtResource("1_72oxy")]
+
+[node name="Bricks2" parent="StaticBody3D" instance=ExtResource("1_72oxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_2xfji")

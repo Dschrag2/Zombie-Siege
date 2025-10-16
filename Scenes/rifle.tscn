@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgq1kt4qe2ymc"]
+
+[ext_resource type="Script" path="res://Scripts/rifle.gd" id="1_eufj4"]
+[ext_resource type="PackedScene" uid="uid://dajf0nrqq5d2p" path="res://Scenes/Bullet.tscn" id="2_2jws0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1ypl"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mk0f7"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Rifle" type="Node3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, -4.14109)
+script = ExtResource("1_eufj4")
+bullet = ExtResource("2_2jws0")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+radius = 0.2
+height = 1.5
+material = SubResource("StandardMaterial3D_g1ypl")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -1.5, 0, 0)
+radius = 0.35
+height = 1.5
+material = SubResource("StandardMaterial3D_g1ypl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.90917, 0, 0)
+size = Vector3(1.3, 0.8, 0.7)
+material = SubResource("StandardMaterial3D_mk0f7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.558411, -0.829564, 0, 0.829564, 0.558411, 0, 0, 0, 1, -3.55968, -0.73946, 0)
+size = Vector3(1.2, 0.5, 0.3)
+material = SubResource("StandardMaterial3D_mk0f7")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -1.0325, -0.730465, 0)
+size = Vector3(0.9, 0.5, 0.3)
+material = SubResource("StandardMaterial3D_mk0f7")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.984589, -0.174886, 0, 0.174886, 0.984589, 0, 0, 0, 1, -4.17947, -0.0876973, 0)
+size = Vector3(1.5, 0.7, 0.6)
+material = SubResource("StandardMaterial3D_mk0f7")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.71429, 0, -1.95835e-07)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
